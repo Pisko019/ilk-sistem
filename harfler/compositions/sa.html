@@ -1,0 +1,88 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #sa-stage {
+      position: absolute; inset: 0;
+      background-color: #FFD23F;
+      background-image: radial-gradient(rgba(255,255,255,0.28) 14px, transparent 15px);
+      background-size: 120px 120px;
+      font-family: "Nunito", sans-serif;
+      color: #1d1e3a;
+    }
+    #sa-big {
+      position: absolute; left: 0; top: 290px; width: 1080px; height: 390px;
+      display: flex; align-items: flex-end; justify-content: center; gap: 18px;
+      font-weight: 900; line-height: 1;
+    }
+    #sa-up { display: inline-block; font-size: 340px; text-shadow: 0 16px 0 rgba(255,255,255,0.55); }
+    #sa-low { display: inline-block; font-size: 210px; margin-bottom: 16px; text-shadow: 0 12px 0 rgba(255,255,255,0.55); }
+    #sa-blob {
+      position: absolute; left: 300px; top: 660px; width: 480px; height: 480px;
+      border-radius: 50%; background: rgba(255,255,255,0.5);
+    }
+    #sa-fly { position: absolute; left: 350px; top: 700px; width: 380px; height: 380px; }
+    #sa-art { width: 380px; height: 380px; }
+    #sa-art svg { width: 380px; height: 380px; }
+    #sa-word {
+      position: absolute; left: 0; top: 1098px; width: 1080px; height: 120px;
+      display: flex; justify-content: center; gap: 4px;
+      font-size: 92px; font-weight: 900; line-height: 120px; letter-spacing: 0.02em;
+    }
+    #sa-word .w-ch { display: inline-block; }
+    #sa-word .w-first { background: #fff; border-radius: 24px; padding: 0 14px; margin-right: 6px; }
+  </style>
+  <div id="root" data-composition-id="sa" data-width="1080" data-height="1920">
+    <div id="sa-stage">
+      <div id="sa-big"><span id="sa-up">A</span><span id="sa-low">a</span></div>
+      <div id="sa-blob" data-layout-ignore></div>
+      <div id="sa-fly" data-layout-allow-overflow><div id="sa-art">
+    <svg viewBox="0 0 400 400" width="420" height="420">
+      <defs><clipPath id="sa-bodyclip"><ellipse cx="200" cy="225" rx="130" ry="100"/></clipPath></defs>
+      <g class="wing" data-o="185 165"><ellipse cx="170" cy="105" rx="48" ry="72" transform="rotate(-18 170 105)" fill="#e9f8ff" stroke="#7fb8d6" stroke-width="8"/></g>
+      <g class="wing" data-o="225 165"><ellipse cx="245" cy="100" rx="48" ry="72" transform="rotate(16 245 100)" fill="#e9f8ff" stroke="#7fb8d6" stroke-width="8"/></g>
+      <path d="M128 140 C 115 100 95 90 82 78" stroke="#1d1e3a" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="80" cy="76" r="11" fill="#1d1e3a"/>
+      <path d="M160 132 C 160 96 168 80 172 64" stroke="#1d1e3a" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="173" cy="62" r="11" fill="#1d1e3a"/>
+      <polygon points="322,214 372,226 322,240" fill="#1d1e3a" stroke="#1d1e3a" stroke-width="6" stroke-linejoin="round"/>
+      <ellipse cx="200" cy="225" rx="130" ry="100" fill="#FFC93C"/>
+      <g clip-path="url(#sa-bodyclip)"><rect x="185" y="100" width="36" height="260" fill="#1d1e3a"/><rect x="258" y="100" width="36" height="260" fill="#1d1e3a"/></g>
+      <ellipse cx="200" cy="225" rx="130" ry="100" fill="none" stroke="#1d1e3a" stroke-width="10"/>
+      
+      <g class="eye"><circle cx="112" cy="205" r="15" fill="#1d1e3a"/><circle cx="116" cy="200" r="5" fill="#fff"/></g>
+      <g class="eye"><circle cx="152" cy="205" r="15" fill="#1d1e3a"/><circle cx="156" cy="200" r="5" fill="#fff"/></g>
+      <circle cx="96" cy="240" r="13" fill="#ff8fab" opacity="0.8"/>
+      <path d="M108 248 Q 132 272 158 246" stroke="#1d1e3a" stroke-width="8" fill="none" stroke-linecap="round"/>
+    </svg>
+      </div></div>
+      <div id="sa-word"><span class="w-ch w-first">A</span><span class="w-ch">R</span><span class="w-ch">I</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const P = "#sa";
+      const tl = gsap.timeline({ paused: true });
+      // SVG parcalari kendi baglanti noktasi etrafinda donsun
+      gsap.utils.toArray(P + "-art [data-o]").forEach(function (el) { gsap.set(el, { svgOrigin: el.getAttribute("data-o") }); });
+      // daire seklinde acilarak gelir
+      tl.fromTo(P + "-stage", { clipPath: "circle(0% at 50% 40%)" }, { clipPath: "circle(140% at 50% 40%)", duration: 0.55, ease: "power2.inOut" }, 0);
+      // buyuk harf yukaridan duser ve ziplar
+      tl.fromTo(P + "-up", { y: -1300, rotation: -12 }, { y: 0, rotation: 0, duration: 1.0, ease: "bounce.out" }, 0.35);
+      tl.fromTo(P + "-low", { scale: 0, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, 1.05);
+      // karakter pit diye belirir
+      tl.fromTo(P + "-blob", { scale: 0 }, { scale: 1, duration: 0.5, ease: "power3.out" }, 1.45);
+      tl.fromTo(P + "-art", { scale: 0, rotation: -15 }, { scale: 1, rotation: 0, duration: 1.1, ease: "elastic.out(1, 0.55)" }, 1.6);
+      // kelime harf harf
+      gsap.utils.toArray(P + "-word .w-ch").forEach(function (el, i) {
+        tl.fromTo(el, { scale: 0, y: 40 }, { scale: 1, y: 0, duration: 0.45, ease: "back.out(2.5)" }, 2.2 + i * 0.08);
+      });
+
+      // arı sekiz cizerek ucar, kanatlar cirpar
+      tl.fromTo(P + "-art .wing", { scaleY: 1 }, { scaleY: 0.35, duration: 0.07, ease: "sine.inOut", yoyo: true, repeat: 41 }, 1.6);
+      tl.to(P + "-fly", { x: 90, y: -60, duration: 0.6, ease: "sine.inOut" }, 2.5);
+      tl.to(P + "-fly", { x: -90, y: -20, duration: 0.8, ease: "sine.inOut" }, 3.1);
+      tl.to(P + "-fly", { x: 0, y: 0, duration: 0.6, ease: "sine.inOut" }, 3.9);
+      // goz kirpma
+      tl.fromTo(P + "-art .eye", { scaleY: 1 }, { scaleY: 0.1, duration: 0.08, ease: "power1.in", yoyo: true, repeat: 1, transformOrigin: "50% 50%" }, 4.3);
+      window.__timelines["sa"] = tl;
+    })();
+  </script>
+</template>

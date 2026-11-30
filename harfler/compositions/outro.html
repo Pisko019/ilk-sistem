@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #out-stage {
+      position: absolute; inset: 0; background: #7B61FF;
+      background-image: radial-gradient(rgba(255,255,255,0.14) 14px, transparent 15px); background-size: 120px 120px;
+      font-family: "Nunito", sans-serif;
+    }
+    #out-title { position: absolute; left: 0; top: 560px; width: 1080px; text-align: center; font-size: 150px; font-weight: 900; color: #fff; text-shadow: 0 12px 0 #1d1e3a; }
+    #out-sub { position: absolute; left: 0; top: 790px; width: 1080px; text-align: center; font-size: 56px; font-weight: 800; color: #FFE066; }
+    .out-star { position: absolute; left: 490px; top: 620px; width: 100px; height: 100px; }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1080" data-height="1920">
+    <div id="out-stage">
+      <svg class="out-star" viewBox="0 0 100 100" data-layout-ignore><polygon points="50,4 62,36 96,38 69,59 79,93 50,74 21,93 31,59 4,38 38,36" fill="#FFE066" stroke="#1d1e3a" stroke-width="5" stroke-linejoin="round"/></svg>
+      <svg class="out-star" viewBox="0 0 100 100" data-layout-ignore><polygon points="50,4 62,36 96,38 69,59 79,93 50,74 21,93 31,59 4,38 38,36" fill="#FF8FAB" stroke="#1d1e3a" stroke-width="5" stroke-linejoin="round"/></svg>
+      <svg class="out-star" viewBox="0 0 100 100" data-layout-ignore><polygon points="50,4 62,36 96,38 69,59 79,93 50,74 21,93 31,59 4,38 38,36" fill="#90E39A" stroke="#1d1e3a" stroke-width="5" stroke-linejoin="round"/></svg>
+      <svg class="out-star" viewBox="0 0 100 100" data-layout-ignore><polygon points="50,4 62,36 96,38 69,59 79,93 50,74 21,93 31,59 4,38 38,36" fill="#4CC9F0" stroke="#1d1e3a" stroke-width="5" stroke-linejoin="round"/></svg>
+      <svg class="out-star" viewBox="0 0 100 100" data-layout-ignore><polygon points="50,4 62,36 96,38 69,59 79,93 50,74 21,93 31,59 4,38 38,36" fill="#FFD23F" stroke="#1d1e3a" stroke-width="5" stroke-linejoin="round"/></svg>
+      <div id="out-title">AFERİN!</div>
+      <div id="out-sub">Yeni harflerde görüşürüz!</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#out-stage", { clipPath: "circle(0% at 50% 40%)" }, { clipPath: "circle(140% at 50% 40%)", duration: 0.55, ease: "power2.inOut" }, 0);
+      tl.fromTo("#out-title", { scale: 0, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.7, ease: "elastic.out(1, 0.5)" }, 0.4);
+      const pos = [[-330, -240], [320, -260], [-360, 260], [350, 230], [0, -420]];
+      gsap.utils.toArray(".out-star").forEach(function (s, i) {
+        tl.fromTo(s, { x: 0, y: 0, scale: 0, rotation: 0 }, { x: pos[i][0], y: pos[i][1], scale: 1.2, rotation: 200, duration: 0.8, ease: "expo.out" }, 0.45 + i * 0.04);
+      });
+      tl.fromTo("#out-sub", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.9);
+      window.__timelines["outro"] = tl;
+    })();
+  </script>
+</template>
